@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数字展销平台首页 - 宫崎骏作品集</title>
+    <link rel="stylesheet" href="lab4-01-025-index.css">
+    <!--<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft Yahei", "PingFang SC", sans-serif;
+            color: #333;
+            background-color: #e6f0f8;
+            padding-top: 80px;
+            line-height: 1.6;
+        }
+
+        /* 头部 */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: #fff;
+            border-bottom: 3px solid #0288d1;
+            z-index: 999;
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            width: 200px;
+            height: 80px;
+            line-height: 80px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #0288d1;
+            text-align: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            height: 80px;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            margin-right: 25px;
+            position: relative;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            padding: 8px 10px;
+            cursor: pointer;
+        }
+
+        .nav-menu li a:hover {
+            color: #0288d1;
+            border-bottom: 3px solid #0288d1;
+        }
+
+        /* 新增：购物车/搜索图标样式 + 旋转动画 */
+        .icon-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: 20px;
+        }
+        .icon {
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        .icon:hover {
+            transform: rotate(360deg); /* 悬停旋转360度 */
+        }
+
+        /* 主体 */
+        .main-container {
+            width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            gap: 25px;
+        }
+
+        /* 左侧栏 */
+        .left-sidebar {
+            width: 220px;
+            background: #fff;
+            border: 1px solid #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .sidebar-title {
+            font-size: 19px;
+            font-weight: bold;
+            color: #0288d1;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8f4f8;
+            margin-bottom: 20px;
+        }
+
+        .category-list li {
+            list-style: none;
+            margin: 8px 0;
+        }
+
+        .category-list li a {
+            color: #555;
+            text-decoration: none;
+            display: block;
+            padding: 8px 10px;
+        }
+
+        .category-list li:hover {
+            background: #e8f4f8;
+            transform: translateX(5px);
+        }
+
+        /* 中间内容 */
+        .middle-content {
+            flex: 1;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* 轮播 - 新增从下向上keyframes动画 */
+        .banner {
+            width: 100%;
+            height: 320px;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .banner-item {
+            width: 100%;
+            height: 100%;
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: slideUp 0.8s ease forwards; /* 绑定从下向上动画 */
+        }
+        /* 定义从下向上轮播的keyframes动画 */
+        @keyframes slideUp {
+            0% {
+                transform: translateY(100%); /* 初始在容器下方 */
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0); /* 移动到容器内 */
+                opacity: 1;
+            }
+        }
+        .banner-item.active {
+            display: block;
+        }
+        .banner-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45px;
+            height: 65px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .prev-btn{left:15px;}
+        .next-btn{right:15px;}
+
+        /* 图书区域 - 新增热门图书悬停动效：右移、阴影加深、放大 */
+        .book-title {
+            font-size: 21px;
+            color: #0288d1;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8f4f8;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+        }
+        .book-title::before{
+            content:'';
+            width:5px;
+            height:20px;
+            background:#0288d1;
+            margin-right:10px;
+        }
+
+        .book-list,.hot-list{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+        .book-item,.hot-item{
+            width:calc(33.333% - 15px);
+            border:1px solid #e9ecef;
+            padding:15px;
+            border-radius:8px;
+            position:relative;
+            transition: all 0.5s ease; /* 动效过渡 */
+        }
+        /* 热门图书悬停动效：右移、阴影加深、放大 */
+        .book-item:hover,.hot-item:hover{
+            transform: translateX(10px) scale(1.05); /* 右移10px + 放大1.05倍 */
+            box-shadow:0 15px 30px rgba(0,0,0,0.2); /* 阴影加深 */
+        }
+        .book-img{
+            width:100%;
+            height:200px;
+            border-radius:4px;
+            overflow:hidden;
+        }
+        .book-img img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+        .book-name{
+            margin:8px 0;
+            font-size:16px;
+            font-weight:500;
+        }
+        .book-price{
+            color:#e53935;
+            font-weight:bold;
+        }
+
+        .book-hover{
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(2,136,209,0.9);
+            color:#fff;
+            display:none;
+            text-align:center;
+            padding:20px;
+            border-radius:8px;
+            flex-direction:column;
+            justify-content:center;
+        }
+        .book-item:hover .book-hover{
+            display:flex;
+        }
+
+        /* 表格 */
+        .book-table{
+            width:100%;
+            border-collapse:collapse;
+            border-radius:8px;
+            overflow:hidden;
+        }
+        .book-table th,.book-table td{
+            border:1px solid #e9ecef;
+            padding:12px;
+            text-align:center;
+        }
+        .book-table th{
+            background:#e8f4f8;
+            color:#0288d1;
+        }
+
+        /* 右侧 */
+        .right-sidebar{
+            width:240px;
+        }
+        .promotion-box{
+            position:sticky;
+            top:90px;
+            background:#fff;
+            border:2px solid #ff9800;
+            padding:20px;
+            border-radius:8px;
+        }
+        .promotion-title{
+            color:#ff5722;
+            text-align:center;
+            font-weight:bold;
+            margin-bottom:15px;
+            padding-bottom:10px;
+            border-bottom:2px dashed #ffcc80;
+        }
+        .promotion-content{
+            line-height:2;
+            margin-bottom:15px;
+        }
+        .promotion-btn{
+            display:block;
+            text-align:center;
+            background:#ff5722;
+            color:#fff;
+            text-decoration:none;
+            line-height:45px;
+            border-radius:25px;
+        }
+
+        /* 底部 */
+        .footer{
+            width:100%;
+            height:90px;
+            background:#0288d1;
+            color:#fff;
+            text-align:center;
+            line-height:90px;
+            margin-top:40px;
+        }
+
+        /* 弹窗 父相子绝 */
+        .login-mask{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.5);
+            display:none;
+            z-index:1000;
+        }
+        .login-dialog{
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            width:400px;
+            background:#fff;
+            border-radius:12px;
+        }
+        .dialog-close{
+            position:absolute;
+            right:15px;
+            top:10px;
+            font-size:24px;
+            cursor:pointer;
+        }
+        .dialog-header{
+            display:flex;
+        }
+        .dialog-tab{
+            flex:1;
+            text-align:center;
+            line-height:50px;
+            cursor:pointer;
+        }
+        .dialog-tab.active{
+            color:#0288d1;
+            border-bottom:2px solid #0288d1;
+        }
+        .dialog-content{
+            padding:30px;
+        }
+        .login-form,.register-form{
+            margin:0;
+        }
+        .register-form{
+            display:none;
+        }
+        .form-item{
+            margin:15px 0;
+        }
+        .form-item input{
+            width:100%;
+            height:45px;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:4px;
+        }
+        /* 新增：登录按钮悬停渐变+缩放 */
+        .form-btn{
+            width:100%;
+            height:45px;
+            background: linear-gradient(to right, #0288d1, #03a9f4); /* 初始渐变 */
+            color:#fff;
+            border:none;
+            border-radius:4px;
+            cursor:pointer;
+            transition: all 0.5s ease; /* 过渡效果 */
+        }
+        .form-btn:hover {
+            background: linear-gradient(to right, #03a9f4, #0288d1); /* 悬停反向渐变 */
+            transform: scale(1.05); /* 缩放1.05倍 */
+            box-shadow: 0 5px 15px rgba(2,136,209,0.3);
+        }
+
+    </style>--->
+</head>
+<body>
+    <div class="header">
+        <div class="logo">宫崎骏作品集</div>
+        <ul class="nav-menu">
+            <li><a href="#">首页</a></li>
+            <li><a href="#">图书分类</a></li>
+            <li><a href="#">热门推荐</a></li>
+            <li><a href="#">新书上市</a></li>
+            <li><a href="#">关于我们</a></li>
+            <li><a id="loginBtn">登录/注册</a></li>
+            <!-- 新增：购物车、搜索图标 -->
+            <div class="icon-item">
+                <span class="icon">🛒</span> <!-- 购物车图标 -->
+                <span class="icon">🔍</span> <!-- 搜索图标 -->
+            </div>
+        </ul>
+    </div>
+
+    <div class="main-container">
+        <div class="left-sidebar">
+            <div class="sidebar-title">图书分类</div>
+            <ul class="category-list">
+                <li><a href="#">奇幻冒险系列</a></li>
+                <li><a href="#">童趣动漫系列</a></li>
+                <li><a href="#">主角手办周边</a></li>
+                <li><a href="#">经典动画原画</a></li>
+                <li><a href="#">原声音乐合集</a></li>
+                <li><a href="#">限量版收藏册</a></li>
+                <li><a href="#">亲子绘本</a></li>
+                <li><a href="#">联名周边</a></li>
+            </ul>
+        </div>
+
+        <div class="middle-content">
+            <!-- 轮播图 -->
+            <div class="banner">
+                <div class="banner-item active">
+                    <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/afc546fdf39b402990e82595e6c8e780.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605051744154F850C7E7C240E7ADE29&rrcfp=d52e923b&x-expires=1778579055&x-signature=PA44LY4SCWUQ7Xa3dBr3amS%2B0pM%3D" alt="起风了场景">
+                </div>
+                <div class="banner-item">
+                    <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/b0439f04c47c400d86f7d2f525ad836b.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605051744154F850C7E7C240E7ADE29&rrcfp=d52e923b&x-expires=1778579055&x-signature=X5iFtpgyh%2FYnG86l%2FlICeWaU7g8%3D" alt="千与千寻">
+                </div>
+                <div class="banner-item">
+                    <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/2621e1099bd8437f8dff2b1823852c28.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605051744154F850C7E7C240E7ADE29&rrcfp=d52e923b&x-expires=1778579055&x-signature=A7CxxvgWIC3Hq8IX3P2xYs1%2BBJo%3D" alt="龙猫">
+                </div>
+                <div class="banner-item">
+                    <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/acf9989a4e23490c8b2f93ed1629700e.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605051744154F850C7E7C240E7ADE29&rrcfp=d52e923b&x-expires=1778579055&x-signature=vW2c9hqBiMAgluxZgSTQP5Nr7xM%3D" alt="魔女宅急便">
+                </div>
+                <div class="banner-item">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/d547d087962442ad843ece41fecdb559.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605051744154F850C7E7C240E7ADE29&rrcfp=d52e923b&x-expires=1778579055&x-signature=xx7U4UZVSl7Egk4varHliJSjy%2FQ%3D" alt="崖上的波妞">
+                </div>
+                <div class="banner-item">
+                    <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/0e58cb65015f4a41a44dc8ed0f2edf6e.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=202605051744154F850C7E7C240E7ADE29&rrcfp=d52e923b&x-expires=1778579055&x-signature=mdJV6fvsfw7SXJ9D9%2FpN3EY0iBc%3D" alt="幽灵公主">
+                </div>
+                <button class="banner-btn prev-btn">◀</button>
+                <button class="banner-btn next-btn">▶</button>
+            </div>
+
+            <!-- 精品推荐 -->
+            <div class="book-show">
+                <div class="book-title">精品推荐</div>
+                <div class="book-list">
+                    <div class="book-item">
+                        <div class="book-hover">限时折扣<br>8.5折</div>
+                        <div class="book-img">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/9cedc60e5dc1424e96e920613bfb2f25.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026050517485762AB90853264A586EFED&rrcfp=d52e923b&x-expires=1778579337&x-signature=J73KJ2Jv25%2FoduNiDj%2FPRCiJiq0%3D" alt="起风了">
+                        </div>
+                        <div class="book-name">起风了</div>
+                        <div class="book-price">¥35.50</div>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-hover">人气爆款</div>
+                        <div class="book-img">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/8fbbcc0b132744558dad1aef3de25343.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026050517485762AB90853264A586EFED&rrcfp=d52e923b&x-expires=1778579337&x-signature=tJBKLCRRwRXwF%2BR%2FSeVA3V51rRQ%3D" alt="千与千寻">
+                        </div>
+                        <div class="book-name">千与千寻</div>
+                        <div class="book-price">¥40.00</div>
+                    </div>
+                    <div class="book-item">
+                        <div class="book-hover">经典收藏</div>
+                        <div class="book-img">
+                            <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/5b1bfb5ff4ee45ddb89fd8713de9945a.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026050517485762AB90853264A586EFED&rrcfp=d52e923b&x-expires=1778579337&x-signature=anzUuTpzwaj11aX0alwEHMKXjvs%3D" alt="龙猫">
+                        </div>
+                        <div class="book-name">龙猫</div>
+                        <div class="book-price">¥44.89</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 热门推荐 -->
+            <div class="hot-recommend">
+                <div class="book-title">热门推荐</div>
+                <div class="hot-list">
+                    <div class="hot-item">
+                        <div class="book-img">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/ad81e65fd2aa418fa4f97865974f75bd.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026050517485762AB90853264A586EFED&rrcfp=d52e923b&x-expires=1778579337&x-signature=QgoB6uM%2FD5MaTFCBJ5nKUxAJsYE%3D" alt="哈尔的移动城堡">
+                        </div>
+                        <div class="book-name">哈尔的移动城堡</div>
+                        <div class="book-price">¥38.50</div>
+                    </div>
+                    <div class="hot-item">
+                        <div class="book-img">
+                            <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/56467312bfe74ad9b122173b20e2ae84.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026050517485762AB90853264A586EFED&rrcfp=d52e923b&x-expires=1778579337&x-signature=zq0M7M9v4xXYh4C9mupkCFvVB7s%3D" alt="魔女宅急便">
+                        </div>
+                        <div class="book-name">魔女宅急便</div>
+                        <div class="book-price">¥40.80</div>
+                    </div>
+                    <div class="hot-item">
+                        <div class="book-img">
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/db8686309cc94cefa50522f15968d097.jpg~tplv-a9rns2rl98-24:720:720.jpeg?lk3s=8e244e95&rcl=2026050517485762AB90853264A586EFED&rrcfp=d52e923b&x-expires=1778579337&x-signature=kI1eAd99yttgzhaYgUcGOzARCKE%3D" alt="虞美人盛开的山坡">
+                        </div>
+                        <div class="book-name">虞美人盛开的山坡</div>
+                        <div class="book-price">¥35.70</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="new-books">
+                <div class="book-title">新书上市</div>
+                <table class="book-table">
+                    <tr>
+                        <th>图书名称</th>
+                        <th>作者</th>
+                        <th>价格</th>
+                        <th>库存</th>
+                    </tr>
+                    <tr>
+                        <td>岸上的波妞</td>
+                        <td>宫崎骏</td>
+                        <td>¥38.90</td>
+                        <td>200</td>
+                    </tr>
+                    <tr>
+                        <td>崖上的波妞原画集</td>
+                        <td>吉卜力</td>
+                        <td>¥89.00</td>
+                        <td>150</td>
+                    </tr>
+                    <tr>
+                        <td>宫崎骏手稿集</td>
+                        <td>宫崎骏</td>
+                        <td>¥128.00</td>
+                        <td>80</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="right-sidebar">
+            <div class="promotion-box">
+                <div class="promotion-title">限时促销</div>
+                <div class="promotion-content">
+                    🎁 全场宫崎骏系列图书<br>
+                    ✨ <span>满100元减20元</span><br>
+                    🕒 活动时间：即日起-本月底<br>
+                    📦 <span>满88元包邮</span>
+                </div>
+                <a href="#" class="promotion-btn">立即抢购</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        宫崎骏作品展销平台 © 2025
+    </div>
+
+    <!-- 登录弹窗 -->
+    <div class="login-mask" id="loginMask">
+        <div class="login-dialog">
+            <span class="dialog-close" id="closeBtn">×</span>
+            <div class="dialog-header">
+                <div class="dialog-tab active" id="logTab">登录</div>
+                <div class="dialog-tab" id="regTab">注册</div>
+            </div>
+            <div class="dialog-content">
+                <form class="login-form">
+                    <div class="form-item">
+                        <input type="text" placeholder="用户名">
+                    </div>
+                    <div class="form-item">
+                        <input type="password" placeholder="密码">
+                    </div>
+                    <button class="form-btn">登录</button>
+                </form>
+                <form class="register-form">
+                    <div class="form-item">
+                        <input type="text" placeholder="用户名">
+                    </div>
+                    <div class="form-item">
+                        <input type="password" placeholder="密码">
+                    </div>
+                    <div class="form-item">
+                        <input type="email" placeholder="邮箱">
+                    </div>
+                    <button class="form-btn">注册</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 轮播 - 适配6张图片的自动轮播
+        let bannerItems = document.querySelectorAll(".banner-item");
+        let idx = 0;
+        let nextBtn = document.querySelector(".next-btn");
+        let prevBtn = document.querySelector(".prev-btn");
+        let timer = null;
+
+        // 显示指定索引的轮播图
+        function show(i){
+            bannerItems.forEach(v=>v.classList.remove("active"));
+            bannerItems[i].classList.add("active");
+            idx = i;
+        }
+
+        // 下一张
+        nextBtn.onclick = function(){
+            idx = (idx+1)%bannerItems.length;
+            show(idx);
+            resetTimer();
+        }
+
+        // 上一张
+        prevBtn.onclick = function(){
+            idx = (idx-1+bannerItems.length)%bannerItems.length;
+            show(idx);
+            resetTimer();
+        }
+
+        // 自动轮播
+        function autoPlay(){
+            idx = (idx+1)%bannerItems.length;
+            show(idx);
+        }
+
+        // 重置定时器
+        function resetTimer(){
+            clearInterval(timer);
+            timer = setInterval(autoPlay, 3000);
+        }
+
+        // 初始化自动轮播
+        timer = setInterval(autoPlay, 3000);
+
+        // 鼠标悬停轮播区暂停，离开继续
+        const banner = document.querySelector(".banner");
+        banner.addEventListener("mouseenter", ()=>{
+            clearInterval(timer);
+        });
+        banner.addEventListener("mouseleave", ()=>{
+            timer = setInterval(autoPlay, 3000);
+        });
+
+        // 弹窗逻辑
+        let loginBtn = document.getElementById("loginBtn");
+        let mask = document.getElementById("loginMask");
+        let closeBtn = document.getElementById("closeBtn");
+        let logTab = document.getElementById("logTab");
+        let regTab = document.getElementById("regTab");
+        let loginForm = document.querySelector(".login-form");
+        let regForm = document.querySelector(".register-form");
+
+        loginBtn.onclick = function(){
+            mask.style.display = "block";
+        }
+        closeBtn.onclick = function(){
+            mask.style.display = "none";
+        }
+        logTab.onclick = function(){
+            logTab.classList.add("active");
+            regTab.classList.remove("active");
+            loginForm.style.display = "block";
+            regForm.style.display = "none";
+        }
+        regTab.onclick = function(){
+            regTab.classList.add("active");
+            logTab.classList.remove("active");
+            regForm.style.display = "block";
+            loginForm.style.display = "none";
+        }
+    </script>
+</body>
+</html>
